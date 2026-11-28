@@ -80,4 +80,4 @@ Config is created at `BepInEx/config/com.q8b1q.botforge.cfg`:
 
 ## Status
 
-MVP. Installed in `BepInEx\plugins` and owner-tested. Not committed, pushed or released.
+MVP. Installed in `BepInEx\plugins`, owner-tested, and published to https://github.com/spair2k/BotForge. No GitHub release yet.
