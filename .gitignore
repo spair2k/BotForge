@@ -1,0 +1,19 @@
+## Build artifacts
+bin/
+obj/
+
+## IDE
+.vs/
+.idea/
+*.user
+*.suo
+
+## OS
+Thumbs.db
+.DS_Store
+
+## Local session artifacts
+kb.md
+session.md
+KB.md
+SESSION.md

@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>BotForge</AssemblyName>
+    <RootNamespace>BotForge</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <Version>0.1.0</Version>
+    <DebugType>none</DebugType>
+    <!-- MIT License, Q8b1Q (c) 2026 -->
+    <AssemblyInformationalVersion>0.1.0 (MIT) Q8b1Q (c) 2026</AssemblyInformationalVersion>
+
+    <!-- Game root: folder that contains BepInEx and EscapeFromTarkov.exe.
+         dotnet build -p:GamePath="C:\Path\To\SPT" -->
+    <DataDirs Condition="'$(GamePath)' != ''">$([System.IO.Directory]::GetDirectories('$(GamePath)', '*_Data'))</DataDirs>
+    <GameDataDir Condition="'$(DataDirs)' != ''">$([System.String]::Copy('$(DataDirs)').Split(';')[0])</GameDataDir>
+    <ManagedDir>$(GameDataDir)\Managed</ManagedDir>
+  </PropertyGroup>
+
+  <Target Name="EnsureGamePath" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(GamePath)' == ''" Text="GamePath is required. Pass the game root: dotnet build -p:GamePath=&quot;C:\Path\To\SPT&quot;" />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(GamePath)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(GamePath)\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(ManagedDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="bsg.console.core">
+      <HintPath>$(ManagedDir)\bsg.console.core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Comfort">
+      <HintPath>$(ManagedDir)\Comfort.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Sirenix.Serialization">
+      <HintPath>$(ManagedDir)\Sirenix.Serialization.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
