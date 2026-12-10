@@ -55,6 +55,10 @@
       <HintPath>$(ManagedDir)\Sirenix.Serialization.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="DissonanceVoip">
+      <HintPath>$(ManagedDir)\DissonanceVoip.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 
 </Project>
